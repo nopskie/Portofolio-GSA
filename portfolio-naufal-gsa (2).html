@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Naufal Fawwazi Ferdyana — Google Student Ambassador</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;700&family=Roboto:ital,wght@0,300;0,400;0,500;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#4285F4; --red:#EA4335; --yellow:#FBBC05; --green:#34A853;
+  --blue-light:#E8F0FE; --red-light:#FCE8E6; --yellow-light:#FEF7E0; --green-light:#E6F4EA;
+  --on-surface:#202124; --secondary:#5F6368; --tertiary:#80868B;
+  --border:#DADCE0; --surface:#FFFFFF; --bg:#F8F9FA; --bg2:#F1F3F4;
+  --radius-full:100px; --radius-lg:24px; --radius-md:16px; --radius-sm:8px;
+  --e1:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);
+  --e2:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);
+  --e3:0 4px 8px 3px rgba(60,64,67,.15),0 1px 3px rgba(60,64,67,.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--on-surface);font-size:14px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* GOOGLE MARK */
+.gm{display:inline-flex;font-family:'Google Sans Display',sans-serif;font-weight:700;letter-spacing:-.5px}
+.gm .G{color:var(--blue)}.gm .o1{color:var(--red)}.gm .o2{color:var(--yellow)}.gm .g{color:var(--blue)}.gm .l{color:var(--green)}.gm .e{color:var(--red)}
+.gdots{display:inline-flex;align-items:center;gap:4px}
+.gd{width:8px;height:8px;border-radius:50%;display:inline-block}
+.gd-b{background:var(--blue)}.gd-r{background:var(--red)}.gd-y{background:var(--yellow)}.gd-g{background:var(--green)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-div{width:1px;height:20px;background:var(--border)}
+.nav-title{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:500;color:var(--secondary)}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:500;color:var(--secondary);text-decoration:none;padding:8px 16px;border-radius:var(--radius-full);transition:background .2s,color .2s;position:relative;overflow:hidden}
+.nav-links a:hover{background:var(--blue-light);color:var(--blue)}
+
+/* BUTTONS */
+.btn{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:500;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--radius-full);position:relative;overflow:hidden;transition:box-shadow .25s,transform .15s;letter-spacing:.01em}
+.btn:active{transform:scale(.97)}
+.btn-filled{background:var(--blue);color:#fff}
+.btn-filled:hover{box-shadow:0 2px 8px rgba(66,133,244,.45);transform:translateY(-1px)}
+.btn-filled::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}
+.btn-filled:hover::before{background:rgba(255,255,255,.1)}
+.btn-outlined{background:transparent;color:var(--blue);border:1px solid var(--border)}
+.btn-outlined:hover{background:var(--blue-light);border-color:var(--blue);transform:translateY(-1px)}
+.btn-white{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:700;background:#fff;color:var(--blue);border:none;padding:12px 26px;border-radius:var(--radius-full);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:box-shadow .2s,transform .15s;position:relative;z-index:1;flex-shrink:0}
+.btn-white:hover{box-shadow:0 4px 16px rgba(0,0,0,.22);transform:translateY(-2px)}
+.btn-text-sm{font-family:'Google Sans',sans-serif;font-size:12px;font-weight:500;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:var(--radius-full);transition:background .2s,gap .2s}
+.btn-text-sm:hover{background:var(--blue-light);gap:7px}
+.btn-contact{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:500;padding:11px 20px;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--surface);color:var(--on-surface);text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.btn-contact:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 2px 10px rgba(66,133,244,.18);transform:translateY(-2px)}
+.btn-contact.green:hover{border-color:var(--green);color:#1a7a3c;box-shadow:0 2px 10px rgba(52,168,83,.18)}
+.btn-contact:active{transform:scale(.97)}
+
+/* CHIP */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-full);font-family:'Google Sans',sans-serif;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--secondary);cursor:default;transition:all .2s}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.chip.blue-fill{background:var(--blue-light);border-color:rgba(66,133,244,.3);color:var(--blue)}
+.chip.red-fill{background:var(--red-light);border-color:rgba(234,67,53,.3);color:var(--red)}
+.chip.green-fill{background:var(--green-light);border-color:rgba(52,168,83,.3);color:#1a7a3c}
+.chip.yellow-fill{background:var(--yellow-light);border-color:rgba(251,188,5,.3);color:#b06000}
+
+/* COLORBAR */
+.colorbar{width:100%;height:4px;background:linear-gradient(90deg,var(--blue) 25%,var(--red) 25% 50%,var(--yellow) 50% 75%,var(--green) 75%)}
+
+/* SECTIONS */
+.section{padding:80px 40px}
+.section-inner{max-width:1160px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:10px;font-family:'Google Sans',sans-serif;font-size:11px;font-weight:500;color:var(--blue);text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px}
+.section-title{font-family:'Google Sans Display',sans-serif;font-size:clamp(28px,3vw,42px);font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--on-surface);margin-bottom:12px}
+.section-sub{font-size:15px;color:var(--secondary);line-height:1.8;max-width:580px;margin-bottom:48px}
+
+/* HERO */
+#hero{min-height:100vh;padding-top:64px;display:grid;grid-template-columns:1fr 400px;gap:0;background:var(--surface);border-bottom:1px solid var(--border);overflow:hidden;position:relative}
+.hero-blobs{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero-blobs::before{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;background:radial-gradient(circle,rgba(66,133,244,.07),transparent 65%);border-radius:50%}
+.hero-blobs::after{content:'';position:absolute;bottom:-80px;left:200px;width:400px;height:400px;background:radial-gradient(circle,rgba(52,168,83,.06),transparent 65%);border-radius:50%}
+.hero-left{padding:64px 56px 64px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:var(--blue-light);border:1px solid rgba(66,133,244,.25);border-radius:var(--radius-full);padding:7px 16px;margin-bottom:28px;width:fit-content}
+.hero-eyebrow-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.5}}
+.hero-eyebrow-text{font-family:'Google Sans',sans-serif;font-size:12px;font-weight:500;color:var(--blue);letter-spacing:.03em}
+.hero-name{font-family:'Google Sans Display',sans-serif;font-size:clamp(38px,4vw,60px);font-weight:700;line-height:1.1;letter-spacing:-2px;color:var(--on-surface);margin-bottom:12px}
+.hero-name .nc{background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-role{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:500;color:var(--secondary);margin-bottom:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero-role-sep{width:4px;height:4px;border-radius:50%;background:var(--border)}
+.hero-desc{font-size:15px;color:var(--secondary);line-height:1.8;max-width:520px;margin-bottom:32px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-right{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:40px 32px 40px 0}
+
+/* PROFILE CARD */
+.profile-card{width:340px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--e2);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pc-banner{height:88px;background:linear-gradient(135deg,var(--blue) 0%,#1a73e8 60%,var(--green) 100%);position:relative}
+.pc-banner-pat{position:absolute;inset:0;opacity:.15;background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1px);background-size:18px 18px}
+.pc-av-wrap{position:absolute;bottom:-30px;left:20px}
+.pc-av{width:64px;height:64px;border-radius:50%;border:3px solid var(--surface);background:linear-gradient(135deg,var(--yellow),var(--red));display:flex;align-items:center;justify-content:center;font-family:'Google Sans Display',sans-serif;font-size:24px;font-weight:700;color:#fff;box-shadow:var(--e2)}
+.pc-body{padding:44px 20px 20px}
+.pc-name{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;margin-bottom:2px}
+.pc-role{font-size:12px;color:var(--secondary);margin-bottom:14px}
+.pc-uni{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:var(--radius-sm);padding:8px 12px;margin-bottom:14px;font-size:12px}
+.pc-uni-logo{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#003087,#4285F4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;font-family:'Google Sans',sans-serif;flex-shrink:0}
+.pc-uni-info .un{font-family:'Google Sans',sans-serif;font-weight:600;font-size:12px;color:var(--on-surface)}
+.pc-uni-info .ud{font-size:11px;color:var(--tertiary)}
+.pc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.pc-tag{font-size:11px;font-family:'Google Sans',sans-serif;font-weight:500;padding:4px 10px;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--bg);color:var(--secondary);cursor:default;transition:all .2s}
+.pc-tag:hover{border-color:var(--blue);color:var(--blue)}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);margin-top:4px}
+.pc-stat{background:var(--surface);padding:12px 6px;text-align:center}
+.pc-stat-n{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700;display:block;line-height:1;margin-bottom:3px}
+.pc-stat-l{font-size:10px;color:var(--tertiary);letter-spacing:.05em;text-transform:uppercase}
+
+/* WHY GSA */
+#why-gsa{background:var(--surface);border-bottom:1px solid var(--border)}
+.mission-banner{background:linear-gradient(135deg,var(--blue) 0%,#1557b0 50%,#0d652d 100%);border-radius:var(--radius-lg);padding:44px 48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;margin-bottom:52px;position:relative;overflow:hidden}
+.mission-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06)}
+.mission-tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
+.mission-text{font-family:'Google Sans Display',sans-serif;font-size:clamp(20px,2vw,26px);font-weight:700;color:#fff;line-height:1.35;position:relative;z-index:1}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:26px 22px;transition:box-shadow .3s,transform .25s,border-color .3s;position:relative;overflow:hidden}
+.why-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-md) var(--radius-md) 0 0}
+.why-card:nth-child(1)::after{background:var(--blue)}.why-card:nth-child(2)::after{background:var(--red)}
+.why-card:nth-child(3)::after{background:var(--yellow)}.why-card:nth-child(4)::after{background:var(--green)}
+.why-card:hover{box-shadow:var(--e3);transform:translateY(-4px);border-color:transparent}
+.why-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.why-card:nth-child(1) .why-icon{background:var(--blue-light)}.why-card:nth-child(2) .why-icon{background:var(--red-light)}
+.why-card:nth-child(3) .why-icon{background:var(--yellow-light)}.why-card:nth-child(4) .why-icon{background:var(--green-light)}
+.why-title{font-family:'Google Sans',sans-serif;font-size:14px;font-weight:700;margin-bottom:7px}
+.why-desc{font-size:13px;color:var(--secondary);line-height:1.7}
+
+/* EXPERIENCE */
+#google-exp{background:var(--bg);border-bottom:1px solid var(--border)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.exp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;transition:box-shadow .3s,transform .25s}
+.exp-card:hover{box-shadow:var(--e3);transform:translateY(-3px)}
+.exp-card-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.exp-logo{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--border)}
+.exp-logo.gdgoc{background:linear-gradient(135deg,var(--blue-light),var(--green-light))}
+.exp-logo.gio{background:linear-gradient(135deg,#1a1a2e,#16213e);font-size:14px;font-family:'Google Sans',sans-serif;font-weight:700;color:#fff;letter-spacing:-1px}
+.exp-org{font-family:'Google Sans',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.exp-org.blue{color:var(--blue)}.exp-org.dark{color:var(--secondary)}
+.exp-role-name{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;color:var(--on-surface);margin-bottom:2px;line-height:1.3}
+.exp-period{font-size:12px;color:var(--tertiary);font-family:'Roboto Mono',monospace}
+.exp-desc{font-size:13px;color:var(--secondary);line-height:1.8;margin-bottom:16px}
+.exp-skills{display:flex;flex-wrap:wrap;gap:6px}
+
+/* PROJECTS */
+#projects{background:var(--surface);border-bottom:1px solid var(--border)}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:box-shadow .3s,transform .25s;cursor:pointer;display:flex;flex-direction:column}
+.project-card:hover{box-shadow:var(--e3);transform:translateY(-4px)}
+.project-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;flex-shrink:0}
+.project-badge{position:absolute;top:10px;right:10px;font-family:'Google Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:var(--radius-full)}
+.project-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.project-type{font-size:10px;font-family:'Google Sans',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.project-name{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;color:var(--on-surface);margin-bottom:7px}
+.project-desc{font-size:12px;color:var(--secondary);line-height:1.7;margin-bottom:14px;flex:1}
+.project-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.project-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;margin-top:auto}
+.impact-pill{display:inline-flex;align-items:center;gap:4px;font-family:'Google Sans',sans-serif;font-size:11px;font-weight:500;padding:3px 9px;border-radius:var(--radius-full);background:var(--green-light);color:#1a7a3c}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--bg);border-bottom:1px solid var(--border)}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cert-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:box-shadow .2s,transform .2s}
+.cert-card:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+.cert-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border)}
+.cert-icon.gc{background:var(--blue-light);border-color:rgba(66,133,244,.3)}
+.cert-icon.ac{background:#1a1a2e;border-color:#333}
+.cert-icon.wc{background:var(--green-light);border-color:rgba(52,168,83,.3)}
+.cert-icon.dc{background:var(--yellow-light);border-color:rgba(251,188,5,.3)}
+.cert-icon.sc{background:var(--red-light);border-color:rgba(234,67,53,.3)}
+.cert-name{font-family:'Google Sans',sans-serif;font-size:14px;font-weight:700;color:var(--on-surface);margin-bottom:2px;line-height:1.3}
+.cert-issuer{font-size:12px;color:var(--secondary);margin-bottom:6px}
+.cert-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cert-date{font-size:11px;font-family:'Roboto Mono',monospace;color:var(--tertiary)}
+.cert-badge{font-family:'Google Sans',sans-serif;font-size:10px;font-weight:500;padding:2px 8px;border-radius:var(--radius-full);background:var(--blue-light);color:var(--blue)}
+.cert-badge.green{background:var(--green-light);color:#1a7a3c}
+
+/* SKILLS */
+#skills{background:var(--surface);border-bottom:1px solid var(--border)}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.skills-col-title{font-family:'Google Sans',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.skill-row{margin-bottom:16px}
+.skill-row-top{display:flex;justify-content:space-between;font-size:13px;font-family:'Google Sans',sans-serif;font-weight:500;margin-bottom:6px;color:var(--on-surface)}
+.skill-pct{color:var(--secondary);font-weight:400}
+.skill-track{height:6px;background:var(--bg2);border-radius:var(--radius-full);overflow:hidden}
+.skill-fill{height:100%;border-radius:var(--radius-full);width:0;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+.sf-b{background:linear-gradient(90deg,var(--blue),#6ea8fe)}
+.sf-g{background:linear-gradient(90deg,var(--green),#57bb75)}
+.sf-y{background:linear-gradient(90deg,#e09900,var(--yellow))}
+.sf-r{background:linear-gradient(90deg,var(--red),#f08080)}
+.soft-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.soft-chip{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 16px;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--bg);color:var(--secondary);transition:all .2s;cursor:default}
+.soft-chip:hover{background:var(--blue-light);border-color:rgba(66,133,244,.3);color:var(--blue)}
+.rel-card{border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.rel-card.blue{background:var(--blue-light);border:1px solid rgba(66,133,244,.2)}
+.rel-card.green{background:var(--green-light);border:1px solid rgba(52,168,83,.2)}
+.rel-card.yellow{background:var(--yellow-light);border:1px solid rgba(251,188,5,.25)}
+.rel-title{font-family:'Google Sans',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px}
+.rel-title.blue{color:var(--blue)}.rel-title.green{color:#1a7a3c}.rel-title.yellow{color:#b06000}
+.rel-desc{font-size:12px;color:var(--secondary)}
+
+/* CONTACT */
+#contact{background:var(--surface);border-bottom:1px solid var(--border)}
+.contact-inner{max-width:700px;margin:0 auto;text-align:center}
+.contact-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:48px 40px;margin-top:16px}
+.contact-tagline{font-size:13px;color:var(--secondary);margin-bottom:8px;font-family:'Google Sans',sans-serif}
+.contact-name{font-family:'Google Sans Display',sans-serif;font-size:22px;font-weight:700;margin-bottom:28px;color:var(--on-surface)}
+.contact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{padding:28px 40px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tertiary);border-top:1px solid var(--border);background:var(--surface);flex-wrap:wrap;gap:12px}
+.footer-left{display:flex;align-items:center;gap:10px}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}
+  #hero{grid-template-columns:1fr;padding-top:64px}.hero-left{padding:48px 20px 32px}.hero-right{display:none}
+  .section{padding:56px 20px}
+  .why-grid,.projects-grid,.exp-grid,.cert-grid,.skills-layout{grid-template-columns:1fr}
+  .projects-header{flex-direction:column;align-items:flex-start;gap:16px}
+  .mission-banner{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="gm" style="font-size:20px"><span class="G">G</span><span class="o1">o</span><span class="o2">o</span><span class="g">g</span><span class="l">l</span><span class="e">e</span></span>
+    <span class="nav-div"></span>
+    <span class="nav-title">Student Ambassador</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why-gsa">Motivasi</a></li>
+    <li><a href="#google-exp">Google Exp</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#certifications">Sertifikasi</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#contact" style="background:var(--blue);color:#fff;padding:8px 18px;border-radius:100px">Kontak Saya</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blobs"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-up">
+      <span class="hero-eyebrow-dot"></span>
+      <span class="hero-eyebrow-text">Kandidat Google Student Ambassador 2026</span>
+    </div>
+    <h1 class="hero-name fade-up" style="transition-delay:.08s">
+      Muhammad<br><span class="nc">Naufal Fawwazi</span><br>Ferdyana
+    </h1>
+    <div class="hero-role fade-up" style="transition-delay:.14s">
+      <span>Sistem Informasi</span><span class="hero-role-sep"></span>
+      <span>Universitas Gunadarma</span><span class="hero-role-sep"></span>
+      <span>Tahun ke-2</span>
+    </div>
+    <p class="hero-desc fade-up" style="transition-delay:.2s">
+      Mahasiswa Sistem Informasi yang passionate dalam Web Development, Artificial Intelligence, Photography &amp; Videography. Anggota aktif <strong>Google Developer Group on Campus</strong> dan <strong>Gunadarma I/O</strong> — siap menghubungkan ekosistem Google dengan komunitas mahasiswa Gunadarma.
+    </p>
+    <div class="hero-chips fade-up" style="transition-delay:.26s">
+      <span class="chip blue-fill">☁️ GDGOC Member</span>
+      <span class="chip blue-fill">🤖 Gunadarma I/O</span>
+      <span class="chip green-fill">✅ Gemini Certified</span>
+      <span class="chip yellow-fill">📊 Data Analytics</span>
+      <span class="chip red-fill">🌐 Web Developer</span>
+    </div>
+    <div class="hero-actions fade-up" style="transition-delay:.32s">
+      <a href="#why-gsa" class="btn btn-filled">Lihat Motivasi Saya</a>
+      <a href="https://www.linkedin.com/in/mnaufalff/" target="_blank" class="btn btn-outlined">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up" style="transition-delay:.36s">
+    <div class="profile-card">
+      <div class="pc-banner">
+        <div class="pc-banner-pat"></div>
+        <div class="pc-av-wrap"><div class="pc-av">MN</div></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">Muhammad Naufal Fawwazi Ferdyana</div>
+        <div class="pc-role">2nd Year · Information System Student · He/Him</div>
+        <div class="pc-uni">
+          <div class="pc-uni-logo">UG</div>
+          <div class="pc-uni-info">
+            <div class="un">Universitas Gunadarma</div>
+            <div class="ud">Sistem Informasi · Sep 2024 – Okt 2028</div>
+          </div>
+        </div>
+        <div class="pc-tags">
+          <span class="pc-tag">HTML/CSS/JS</span><span class="pc-tag">Python</span>
+          <span class="pc-tag">AI</span><span class="pc-tag">MySQL</span>
+          <span class="pc-tag">Video Editing</span><span class="pc-tag">Photography</span>
+        </div>
+        <div class="pc-stats">
+          <div class="pc-stat"><span class="pc-stat-n" style="color:var(--blue)">6+</span><span class="pc-stat-l">Proyek</span></div>
+          <div class="pc-stat"><span class="pc-stat-n" style="color:var(--red)">10+</span><span class="pc-stat-l">Sertifikat</span></div>
+          <div class="pc-stat"><span class="pc-stat-n" style="color:var(--green)">4</span><span class="pc-stat-l">Organisasi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- WHY GSA -->
+<section id="why-gsa" class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up"><div class="gdots"><span class="gd gd-b"></span><span class="gd gd-r"></span><span class="gd gd-y"></span><span class="gd gd-g"></span></div>Motivasi Saya</div>
+    <h2 class="section-title fade-up" style="transition-delay:.08s">Mengapa Saya Ingin Menjadi<br>Google Student Ambassador?</h2>
+    <p class="section-sub fade-up" style="transition-delay:.14s">Bergabung dengan GDGOC dan Gunadarma I/O membuka mata saya: teknologi Google punya kekuatan luar biasa untuk mendorong inovasi mahasiswa. GSA adalah jembatan yang tepat untuk memperluasnya.</p>
+    <div class="mission-banner fade-up" style="transition-delay:.2s">
+      <div>
+        <div class="mission-tag">Misi Utama Saya</div>
+        <div class="mission-text">Membawa workshop Google Tech, AI, dan Web Development<br>ke seluruh fakultas di Universitas Gunadarma.</div>
+      </div>
+      <a href="#contact" class="btn-white">Mari Kolaborasi →</a>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up" style="transition-delay:.1s"><div class="why-icon">🌐</div><div class="why-title">Sudah di Ekosistem Google</div><div class="why-desc">Aktif sebagai anggota GDGOC Gunadarma &amp; Gunadarma I/O — sudah merasakan langsung dampak komunitas Google di kampus.</div></div>
+      <div class="why-card fade-up" style="transition-delay:.18s"><div class="why-icon">🤖</div><div class="why-title">Passion di AI &amp; Web</div><div class="why-desc">Bersertifikat Gemini Arena Workshop dari Google, Belajar Dasar AI (Dicoding), dan aktif mengembangkan proyek berbasis web &amp; teknologi AI.</div></div>
+      <div class="why-card fade-up" style="transition-delay:.26s"><div class="why-icon">📣</div><div class="why-title">Pengalaman PR &amp; Komunikasi</div><div class="why-desc">Pernah menjabat Public Relation di Student Government, siap mengkomunikasikan program Google kepada mahasiswa dengan efektif.</div></div>
+      <div class="why-card fade-up" style="transition-delay:.34s"><div class="why-icon">🎨</div><div class="why-title">Kreator Konten Digital</div><div class="why-desc">Keahlian Photography, Videography &amp; Video Editing mendukung pembuatan konten kreatif untuk mempromosikan program-program Google di kampus.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- GOOGLE EXPERIENCE -->
+<section id="google-exp" class="section" style="background:var(--bg)">
+  <div class="section-inner">
+    <div class="section-label fade-up"><span class="gd gd-b"></span>Pengalaman Google</div>
+    <h2 class="section-title fade-up" style="transition-delay:.08s">Keterlibatan Langsung<br>di Ekosistem Google</h2>
+    <p class="section-sub fade-up" style="transition-delay:.14s">Pengalaman nyata bersama komunitas dan produk Google yang membuktikan kesiapan saya sebagai Google Student Ambassador.</p>
+    <div class="exp-grid">
+      <div class="exp-card fade-up" style="transition-delay:.1s">
+        <div class="exp-card-header">
+          <div class="exp-logo gdgoc"><span style="font-size:26px">⟨⟩</span></div>
+          <div><div class="exp-org blue">Google Developer Group on Campus</div><div class="exp-role-name">Member Aktif</div><div class="exp-period">Nov 2024 — Saat ini · 1 thn 4 bln</div></div>
+        </div>
+        <p class="exp-desc">Bergabung sebagai anggota GDGOC Universitas Gunadarma dan aktif mengembangkan keahlian teknis. Terlibat dalam kegiatan komunitas, berbagi pengetahuan, dan mendapatkan exposure langsung terhadap teknologi terbaru Google bersama developer muda Gunadarma.</p>
+        <div class="exp-skills">
+          <span class="chip blue-fill" style="font-size:11px;padding:4px 10px">Python</span>
+          <span class="chip blue-fill" style="font-size:11px;padding:4px 10px">Database Design</span>
+          <span class="chip blue-fill" style="font-size:11px;padding:4px 10px">MySQL</span>
+          <span class="chip blue-fill" style="font-size:11px;padding:4px 10px">Leadership</span>
+          <span class="chip blue-fill" style="font-size:11px;padding:4px 10px">Social Responsibility</span>
+        </div>
+      </div>
+      <div class="exp-card fade-up" style="transition-delay:.2s">
+        <div class="exp-card-header">
+          <div class="exp-logo gio">I/O</div>
+          <div><div class="exp-org dark">Gunadarma I/O</div><div class="exp-role-name">Member — AI Division</div><div class="exp-period">Sep 2025 — Saat ini · 6 bulan</div></div>
+        </div>
+        <p class="exp-desc">Bergabung dengan komunitas Gunadarma I/O dengan fokus pada bidang Artificial Intelligence. Aktif mempelajari dan mengeksplorasi penerapan AI dalam konteks akademis dan proyek nyata, serta berkolaborasi dengan rekan-rekan yang memiliki minat serupa dalam teknologi AI.</p>
+        <div class="exp-skills">
+          <span class="chip green-fill" style="font-size:11px;padding:4px 10px">Artificial Intelligence</span>
+          <span class="chip green-fill" style="font-size:11px;padding:4px 10px">Machine Learning</span>
+          <span class="chip green-fill" style="font-size:11px;padding:4px 10px">Kolaborasi</span>
+        </div>
+      </div>
+      <div class="exp-card fade-up" style="transition-delay:.28s">
+        <div class="exp-card-header">
+          <div class="exp-logo" style="background:var(--yellow-light);border-color:rgba(251,188,5,.3);font-size:22px">🏛️</div>
+          <div><div class="exp-org" style="color:#b06000">SNAP Gunadarma</div><div class="exp-role-name">Member</div><div class="exp-period">Des 2024 — Mei 2025 · 6 bulan</div></div>
+        </div>
+        <p class="exp-desc">Aktif dalam organisasi SNAP Gunadarma yang bernaung di bawah Universitas Gunadarma. Berkontribusi dalam berbagai kegiatan organisasi dan mengembangkan keahlian interpersonal serta networking di lingkungan kampus.</p>
+        <div class="exp-skills">
+          <span class="chip yellow-fill" style="font-size:11px;padding:4px 10px">Networking</span>
+          <span class="chip yellow-fill" style="font-size:11px;padding:4px 10px">Organisasi</span>
+          <span class="chip yellow-fill" style="font-size:11px;padding:4px 10px">Teamwork</span>
+        </div>
+      </div>
+      <div class="exp-card fade-up" style="transition-delay:.36s">
+        <div class="exp-card-header">
+          <div class="exp-logo" style="background:var(--red-light);border-color:rgba(234,67,53,.3);font-size:22px">🎓</div>
+          <div><div class="exp-org" style="color:var(--red)">Student Government · Citra Cendekia</div><div class="exp-role-name">Dept. Public Relation</div><div class="exp-period">Feb 2023 — Feb 2024 · 1 tahun</div></div>
+        </div>
+        <p class="exp-desc">Menjabat sebagai bagian dari Departemen Public Relation di Student Government MA Citra Cendekia. Bertanggung jawab dalam komunikasi organisasi, membangun hubungan dengan pihak internal dan eksternal sekolah.</p>
+        <div class="exp-skills">
+          <span class="chip red-fill" style="font-size:11px;padding:4px 10px">Public Relations</span>
+          <span class="chip red-fill" style="font-size:11px;padding:4px 10px">Komunikasi</span>
+          <span class="chip red-fill" style="font-size:11px;padding:4px 10px">Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <div class="section-label fade-up"><span class="gd gd-g"></span>Portofolio Proyek</div>
+        <h2 class="section-title fade-up" style="transition-delay:.08s;margin-bottom:0">Proyek yang Telah Saya Bangun</h2>
+      </div>
+      <a href="https://github.com/nopskie" target="_blank" class="btn btn-outlined fade-up" style="transition-delay:.1s;white-space:nowrap">Lihat Semua di GitHub ↗</a>
+    </div>
+    <div class="projects-grid">
+
+      <!-- 1. AI Generator -->
+      <div class="project-card fade-up" style="transition-delay:.1s">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#e8f0fe,#c5d9ff)">
+          🤖
+          <span class="project-badge" style="background:var(--blue)">AI</span>
+        </div>
+        <div class="project-body">
+          <div class="project-type" style="color:var(--blue)">Artificial Intelligence</div>
+          <div class="project-name">AI Generator</div>
+          <div class="project-desc">Aplikasi berbasis AI untuk menghasilkan konten secara otomatis. Memanfaatkan teknologi generative AI dalam antarmuka yang mudah digunakan mahasiswa.</div>
+          <div class="project-chips">
+            <span class="chip blue-fill" style="font-size:11px;padding:3px 9px">AI/ML</span>
+            <span class="chip blue-fill" style="font-size:11px;padding:3px 9px">JavaScript</span>
+          </div>
+          <div class="project-footer">
+            <span class="impact-pill">✓ Selesai Des 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Daftar Lokasi Cafe -->
+      <div class="project-card fade-up" style="transition-delay:.18s">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#e6f4ea,#c0e8c8)">
+          🗺️
+          <span class="project-badge" style="background:var(--green)">Maps</span>
+        </div>
+        <div class="project-body">
+          <div class="project-type" style="color:var(--green)">Location-Based App</div>
+          <div class="project-name">Daftar Lokasi Cafe</div>
+          <div class="project-desc">Aplikasi pemetaan lokasi kafe berbasis web menggunakan integrasi Maps API. Menampilkan daftar, filter, dan detail kafe secara interaktif.</div>
+          <div class="project-chips">
+            <span class="chip green-fill" style="font-size:11px;padding:3px 9px">Maps API</span>
+            <span class="chip green-fill" style="font-size:11px;padding:3px 9px">HTML/CSS/JS</span>
+          </div>
+          <div class="project-footer">
+            <span class="impact-pill">✓ Selesai Jan 2026</span>
+            <a href="https://daftar-lokasi-cafe-depok.vercel.app/" target="_blank" class="btn-text-sm">Detail →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ProjectGameStore -->
+      <div class="project-card fade-up" style="transition-delay:.26s">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#fce8e6,#ffc7c0)">
+          🛒
+          <span class="project-badge" style="background:var(--red)">Web App</span>
+        </div>
+        <div class="project-body">
+          <div class="project-type" style="color:var(--red)">E-Commerce</div>
+          <div class="project-name">ProjectGameStore</div>
+          <div class="project-desc">Platform toko game berbasis web dengan fitur katalog produk, keranjang belanja, dan antarmuka yang responsif dan modern.</div>
+          <div class="project-chips">
+            <span class="chip red-fill" style="font-size:11px;padding:3px 9px">HTML</span>
+            <span class="chip red-fill" style="font-size:11px;padding:3px 9px">CSS</span>
+            <span class="chip red-fill" style="font-size:11px;padding:3px 9px">JavaScript</span>
+          </div>
+          <div class="project-footer">
+            <span class="impact-pill">✓ Selesai Jan 2026</span>
+            <a href="https://project-game-store-xi.vercel.app/" target="_blank" class="btn-text-sm">Detail →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Kalkulator Web -->
+      <div class="project-card fade-up" style="transition-delay:.1s">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#fef7e0,#ffe8a0)">
+          🧮
+          <span class="project-badge" style="background:#b06000">Utility</span>
+        </div>
+        <div class="project-body">
+          <div class="project-type" style="color:#b06000">Web Utility</div>
+          <div class="project-name">Kalkulator Web</div>
+          <div class="project-desc">Aplikasi kalkulator interaktif berbasis web dengan antarmuka bersih, operasi matematika lengkap, dan riwayat perhitungan.</div>
+          <div class="project-chips">
+            <span class="chip yellow-fill" style="font-size:11px;padding:3px 9px">JavaScript</span>
+            <span class="chip yellow-fill" style="font-size:11px;padding:3px 9px">DOM Manipulation</span>
+          </div>
+          <div class="project-footer">
+            <span class="impact-pill">✓ Selesai Jan 2026</span>
+            <a href="https://kalkulator-naufal.vercel.app/" target="_blank" class="btn-text-sm">Detail →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. To-Do List Application -->
+      <div class="project-card fade-up" style="transition-delay:.18s">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#e8f0fe,#d0e3fc)">
+          📋
+          <span class="project-badge" style="background:var(--blue)">Productivity</span>
+        </div>
+        <div class="project-body">
+          <div class="project-type" style="color:var(--blue)">Productivity App</div>
+          <div class="project-name">To-Do List Application</div>
+          <div class="project-desc">Aplikasi manajemen tugas dengan fitur tambah, hapus, tandai selesai, dan penyimpanan lokal. Dibangun dengan HTML, CSS, dan JavaScript murni.</div>
+          <div class="project-chips">
+            <span class="chip blue-fill" style="font-size:11px;padding:3px 9px">HTML</span>
+            <span class="chip blue-fill" style="font-size:11px;padding:3px 9px">CSS</span>
+            <span class="chip blue-fill" style="font-size:11px;padding:3px 9px">Web Apps</span>
+          </div>
+          <div class="project-footer">
+            <span class="impact-pill">✓ Skill: Web Applications</span>
+            <a href="https://todolist-naufal.vercel.app/" target="_blank" class="btn-text-sm">Detail →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Website Produk -->
+      <div class="project-card fade-up" style="transition-delay:.26s">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#e6f4ea,#b0dfc0)">
+          🏪
+          <span class="project-badge" style="background:var(--green)">Web</span>
+        </div>
+        <div class="project-body">
+          <div class="project-type" style="color:var(--green)">Business Website</div>
+          <div class="project-name">Website Produk</div>
+          <div class="project-desc">Website landing page produk dengan desain modern, showcase produk, call-to-action, dan tampilan responsif untuk semua perangkat.</div>
+          <div class="project-chips">
+            <span class="chip green-fill" style="font-size:11px;padding:3px 9px">HTML/CSS</span>
+            <span class="chip green-fill" style="font-size:11px;padding:3px 9px">Canva</span>
+          </div>
+          <div class="project-footer">
+            <span class="impact-pill">✓ Selesai Jan 2026</span>
+            <a href="https://websiteproduk-naufal.vercel.app/" target="_blank" class="btn-text-sm">Detail →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section" style="background:var(--bg)">
+  <div class="section-inner">
+    <div class="section-label fade-up"><span class="gd gd-r"></span>Lisensi &amp; Sertifikasi</div>
+    <h2 class="section-title fade-up" style="transition-delay:.08s">Sertifikasi yang Mendukung<br>Kesiapan Saya sebagai GSA</h2>
+    <p class="section-sub fade-up" style="transition-delay:.14s">Komitmen belajar yang tercermin lewat 10+ sertifikasi di bidang AI, Web Development, dan pengembangan diri.</p>
+    <div class="cert-grid">
+
+      <div class="cert-card fade-up" style="transition-delay:.08s">
+        <div class="cert-icon gc">🌟</div>
+        <div>
+          <div class="cert-name">Gemini Arena Workshop</div>
+          <div class="cert-issuer">Google</div>
+          <div class="cert-meta">
+            <span class="cert-date">Jan 2026</span>
+            <span class="cert-badge green">Google Official</span>
+            <a href="https://drive.google.com/file/d/1bLucoUlfBhZjrnkLZZGqqNGAKPe2XBv0/view?pli=1" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.14s">
+        <div class="cert-icon ac" style="color:#fff;font-size:16px;font-weight:700;font-family:'Google Sans',sans-serif">9</div>
+        <div>
+          <div class="cert-name">Belajar Dasar AI</div>
+          <div class="cert-issuer">Dicoding Indonesia</div>
+          <div class="cert-meta">
+            <span class="cert-date">Feb 2026 · s/d Feb 2029</span>
+            <span class="cert-badge">ID: NVP7N1LVVZR0</span>
+            <a href="https://www.dicoding.com/certificates/NVP7N1LVVZR0" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.2s">
+        <div class="cert-icon wc">💻</div>
+        <div>
+          <div class="cert-name">Web Development Series</div>
+          <div class="cert-issuer">dibimbing.id</div>
+          <div class="cert-meta">
+            <span class="cert-date">Feb 2026</span>
+            <span class="cert-badge green">Bersertifikat</span>
+            <a href="https://dibimbing-lms-dev.s3.ap-southeast-1.amazonaws.com/digital-skill-fair/265fd045-0a3b-4b19-a851-e6682438d016.pdf" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.26s">
+        <div class="cert-icon wc">⚙️</div>
+        <div>
+          <div class="cert-name">Intro To Software Engineering</div>
+          <div class="cert-issuer">RevoU (Certified Online Course)</div>
+          <div class="cert-meta">
+            <span class="cert-date">Okt 2025</span>
+            <span class="cert-badge green">Bersertifikat</span>
+            <a href="https://drive.google.com/file/d/1RyM6MQEykUc0F63JYe30KS1VjMAndcpr/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.32s">
+        <div class="cert-icon dc">📊</div>
+        <div>
+          <div class="cert-name">Mini Course Intro to Data Analytics</div>
+          <div class="cert-issuer">RevoU</div>
+          <div class="cert-meta">
+            <span class="cert-date">Agu 2025</span>
+            <span class="cert-badge">Data Analytics</span>
+            <a href="https://drive.google.com/file/d/1wcxWxa6_H41MBRcBFwo_5b0k6vCJGSJ1/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.38s">
+        <div class="cert-icon ac" style="font-size:18px">🧠</div>
+        <div>
+          <div class="cert-name">Workshop AI Technofair 12.0</div>
+          <div class="cert-issuer">BEM FIKTI Universitas Gunadarma</div>
+          <div class="cert-meta">
+            <span class="cert-date">Jul 2025</span>
+            <span class="cert-badge">AI Workshop</span>
+            <a href="https://drive.google.com/file/d/137T5rmhjGYkd8ERVfXbc9xNekzEBVklr/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.44s">
+        <div class="cert-icon sc">🌐</div>
+        <div>
+          <div class="cert-name">TOEFL Prediction Test</div>
+          <div class="cert-issuer">Course Central</div>
+          <div class="cert-meta">
+            <span class="cert-date">Jul 2025 · s/d Jul 2027</span>
+            <span class="cert-badge">English</span>
+            <a href="https://drive.google.com/file/d/1mNPTRXV6OOZRGZUHEMUr9_hm4DXFhf7s/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.5s">
+        <div class="cert-icon sc">🏷️</div>
+        <div>
+          <div class="cert-name">Building Personal Branding — Society 5.0</div>
+          <div class="cert-issuer">HIMAKSI UG</div>
+          <div class="cert-meta">
+            <span class="cert-date">Nov 2024</span>
+            <span class="cert-badge">Personal Dev</span>
+            <a href="https://drive.google.com/file/d/1vs5Ja_US7udghKhvc15LQ_jCXUUd1Q1J/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.56s">
+        <div class="cert-icon dc">🏭</div>
+        <div>
+          <div class="cert-name">SDM Kompeten Era Industri 4.0</div>
+          <div class="cert-issuer">LSP Universitas Gunadarma</div>
+          <div class="cert-meta">
+            <span class="cert-date">Sep 2024</span>
+            <span class="cert-badge">Industry 4.0</span>
+            <a href="https://drive.google.com/file/d/16MGq65pbCQdkas5uCvAFNv8VsGFPlIi_/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card fade-up" style="transition-delay:.62s">
+        <div class="cert-icon sc">💰</div>
+        <div>
+          <div class="cert-name">Gunadarma Sharia Economic Event</div>
+          <div class="cert-issuer">Sharia Economic Forum</div>
+          <div class="cert-meta">
+            <span class="cert-date">Agu 2025</span>
+            <span class="cert-badge">Economics</span>
+            <a href="https://drive.google.com/file/d/1jaI71PhSshvz8aSXOmBGgMMR1VVTMZJA/view" target="_blank" class="btn-text-sm" style="padding:2px 8px;font-size:11px">Lihat →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up"><span class="gd gd-y"></span>Keahlian</div>
+    <h2 class="section-title fade-up" style="transition-delay:.08s">Tech Stack &amp; Kompetensi</h2>
+    <p class="section-sub fade-up" style="transition-delay:.14s">Kombinasi keahlian teknis, kreatif, dan interpersonal yang relevan untuk mendukung peran sebagai Google Student Ambassador.</p>
+    <div class="skills-layout">
+      <div class="fade-up" style="transition-delay:.1s">
+        <div class="skills-col-title"><span class="gd gd-b"></span>Keahlian Teknis</div>
+        <div class="skill-row"><div class="skill-row-top"><span>HTML / CSS</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill sf-b" data-w="90"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>JavaScript</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill sf-b" data-w="75"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>Python</span><span class="skill-pct">70%</span></div><div class="skill-track"><div class="skill-fill sf-g" data-w="70"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>MySQL / Database Design</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-fill sf-b" data-w="72"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>Artificial Intelligence</span><span class="skill-pct">65%</span></div><div class="skill-track"><div class="skill-fill sf-g" data-w="65"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>Data Analytics</span><span class="skill-pct">60%</span></div><div class="skill-track"><div class="skill-fill sf-y" data-w="60"></div></div></div>
+        <div class="skills-col-title" style="margin-top:32px"><span class="gd gd-r"></span>Kreativitas &amp; Media</div>
+        <div class="skill-row"><div class="skill-row-top"><span>Video Editing</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill sf-r" data-w="85"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>Photography &amp; Camera</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill sf-r" data-w="80"></div></div></div>
+        <div class="skill-row"><div class="skill-row-top"><span>Canva &amp; Design</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-fill sf-y" data-w="82"></div></div></div>
+      </div>
+      <div class="fade-up" style="transition-delay:.2s">
+        <div class="skills-col-title"><span class="gd gd-g"></span>Soft Skills &amp; Interpersonal</div>
+        <div class="soft-wrap">
+          <span class="soft-chip">🧠 Independent Thinking</span>
+          <span class="soft-chip">🔧 Problem Solving</span>
+          <span class="soft-chip">🌟 Intellectually Curious</span>
+          <span class="soft-chip">👥 Leadership</span>
+          <span class="soft-chip">🤝 Social Responsibility</span>
+          <span class="soft-chip">📣 Public Relations</span>
+          <span class="soft-chip">💬 Bahasa Indonesia (Native)</span>
+          <span class="soft-chip">🌐 Bahasa Inggris (Functional)</span>
+          <span class="soft-chip">📊 Microsoft Office</span>
+          <span class="soft-chip">🎥 Storytelling Visual</span>
+          <span class="soft-chip">🌱 Adaptif &amp; Growth Mindset</span>
+          <span class="soft-chip">🗣️ Komunikasi Efektif</span>
+        </div>
+        <div class="skills-col-title" style="margin-top:32px"><span class="gd gd-b"></span>Relevansi untuk GSA</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="rel-card blue"><span style="font-size:20px;flex-shrink:0">🌐</span><div><div class="rel-title blue">GDGOC &amp; Gunadarma I/O</div><div class="rel-desc">Sudah memiliki jaringan komunitas Google di kampus yang bisa diperluas.</div></div></div>
+          <div class="rel-card green"><span style="font-size:20px;flex-shrink:0">🎓</span><div><div class="rel-title green">Tahun Kedua — Waktu Strategis</div><div class="rel-desc">Masih punya 3 tahun ke depan untuk memberikan dampak maksimal di kampus.</div></div></div>
+          <div class="rel-card yellow"><span style="font-size:20px;flex-shrink:0">🎨</span><div><div class="rel-title yellow">Kreator Konten</div><div class="rel-desc">Kemampuan foto &amp; video mendukung pembuatan konten promosi program Google yang menarik.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="section-label fade-up" style="justify-content:center"><div class="gdots"><span class="gd gd-b"></span><span class="gd gd-r"></span><span class="gd gd-y"></span><span class="gd gd-g"></span></div>Hubungi Saya</div>
+      <h2 class="section-title fade-up" style="transition-delay:.08s;text-align:center">Mari Berkolaborasi untuk<br>Ekosistem Google di Gunadarma</h2>
+      <div class="contact-card fade-up" style="transition-delay:.2s">
+        <div style="margin-bottom:6px">
+          <span class="gm" style="font-size:32px"><span class="G">G</span><span class="o1">o</span><span class="o2">o</span><span class="g">g</span><span class="l">l</span><span class="e">e</span></span>
+        </div>
+        <div class="contact-tagline">Student Ambassador Candidate · Universitas Gunadarma · 2026</div>
+        <div class="contact-name">Muhammad Naufal Fawwazi Ferdyana</div>
+        <div class="contact-btns">
+          <a href="https://www.linkedin.com/in/mnaufalff/" target="_blank" class="btn-contact"><span>in</span> LinkedIn</a>
+          <a href="mailto:mnaufalff2601@gmail.com" class="btn-contact"><span>✉</span> Email</a>
+          <a href="https://github.com/nopskie" target="_blank" class="btn-contact green"><span>⌥</span> GitHub</a>
+        </div>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+          <div style="text-align:center"><div style="font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;color:var(--blue);line-height:1">6+</div><div style="font-size:11px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Proyek</div></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div style="text-align:center"><div style="font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;color:var(--red);line-height:1">10+</div><div style="font-size:11px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Sertifikat</div></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div style="text-align:center"><div style="font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;color:var(--yellow);line-height:1">4</div><div style="font-size:11px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Organisasi</div></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div style="text-align:center"><div style="font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;color:var(--green);line-height:1">2+</div><div style="font-size:11px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Komunitas Google</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="colorbar"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span class="gm" style="font-size:17px"><span class="G">G</span><span class="o1">o</span><span class="o2">o</span><span class="g">g</span><span class="l">l</span><span class="e">e</span></span>
+    <span>Student Ambassador Candidate — Muhammad Naufal Fawwazi Ferdyana</span>
+  </div>
+  <span>DKI Jakarta · Universitas Gunadarma · linkedin.com/in/mnaufalff</span>
+</footer>
+
+<script>
+/* Scroll fade-up */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.skill-fill[data-w]').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* Skill bars */
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill[data-w]').forEach(bar => {
+        setTimeout(() => bar.style.width = bar.dataset.w + '%', 100);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+const skillSec = document.querySelector('#skills');
+if (skillSec) skillObs.observe(skillSec);
+
+/* Material ripple */
+function ripple(selector, color) {
+  document.querySelectorAll(selector).forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const d = Math.max(rect.width, rect.height) * 2.2;
+      const s = document.createElement('span');
+      s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-rect.left-d/2}px;top:${e.clientY-rect.top-d/2}px;background:${color};position:absolute;border-radius:50%;pointer-events:none;z-index:9;animation:rpl .5s ease-out forwards`;
+      this.style.position='relative'; this.style.overflow='hidden';
+      this.appendChild(s);
+      setTimeout(()=>s.remove(), 550);
+    });
+  });
+}
+ripple('.btn-filled','rgba(255,255,255,.22)');
+ripple('.btn-outlined','rgba(66,133,244,.12)');
+ripple('.btn-contact','rgba(66,133,244,.1)');
+ripple('.btn-white','rgba(66,133,244,.1)');
+
+/* Nav ripple */
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const s = document.createElement('span');
+    s.style.cssText = `width:60px;height:60px;left:${e.clientX-rect.left-30}px;top:${e.clientY-rect.top-30}px;background:rgba(66,133,244,.18);position:absolute;border-radius:50%;pointer-events:none;z-index:9;animation:rpl .35s ease-out forwards`;
+    this.appendChild(s);
+    setTimeout(()=>s.remove(), 400);
+  });
+});
+
+/* Progress bar */
+const pb = document.createElement('div');
+pb.style.cssText='position:fixed;top:64px;left:0;height:3px;z-index:300;background:linear-gradient(90deg,var(--blue) 0%,var(--red) 33%,var(--yellow) 66%,var(--green) 100%);width:0;transition:width .1s linear';
+document.body.appendChild(pb);
+window.addEventListener('scroll',()=>{ pb.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'; });
+
+/* Inject keyframes */
+const sty = document.createElement('style');
+sty.textContent = '@keyframes rpl{to{transform:scale(1);opacity:0}}';
+document.head.appendChild(sty);
+</script>
+</body>
+</html>
